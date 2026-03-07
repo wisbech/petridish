@@ -29,6 +29,22 @@ If you're an agent tasked with building Petridish, follow this order:
 
 ## Reading Order
 
+### Step 0: Create Your Worktree (Required)
+
+```bash
+# From main branch, create a new worktree
+git worktree add ../petridish-{your-experiment} experiment-{your-experiment}
+
+# Example: For a tauri experiment
+git worktree add ../petridish-tauri experiment-tauri
+
+# Enter your worktree
+cd ../petridish-{your-experiment}
+
+# List worktrees
+git worktree list
+```
+
 ### Step 1: Philosophy (Required)
 
 ```
@@ -52,70 +68,35 @@ Key components:
 - **Memory Layer** - Pools, Workspace (markdown), Snapshots
 - **Visualization Layer** - Background, Agents Canvas, UI Overlay
 - **External Gateway** - Desktop app, Cross-pollination, LLM gateway
-
-### Step 3: Agent Language (Required for Agent Implementation)
-
-```
-blueprint/petriscrit.md
-```
-
-Key concepts:
-- `self.` → Agent's own state
-- `external.` → Read-only observation
-- `manifesto` → Agent's declared purpose
-- Lifecycle: Created → Incubating → Thriving → Active → Decaying/Fading
+- **UI Agent** - Special agent for user interaction
 
 ---
 
-## Implementation Paths
+## Experimental Learnings
 
-Choose your path in `blueprint/experiments.md`:
+> What we discovered from building the first experiment.
 
-| Path | Best For |
-|-------|----------|
-| **rust-wasm** | Memory-efficient browser simulation |
-| **tauri** | Desktop app with Rust + web frontend |
-| **pytorch** | Gradient-based agent evolution |
-| **three-js** | Rich VJ-style visualization |
-| **llama-cpp** | Local on-device LLM inference |
+### What Worked ✅
 
----
+- Tauri 2.x + React + Three.js - Solid stack
+- Zustand - Lightweight state management
+- Sleep/wake controls - Respects philosophy
+- 3D visualization with Three.js + R3F
+- Agent lifecycle model - Clean state machine
 
-## Key Constraints
+### What to Do Differently ⚠️
 
-Remember while building:
-
-1. **Sleep-first** - Default to low-power, wake on interaction
-2. **Memory pools** - No GC pauses, fixed arena allocation
-3. **Markdown manifests** - Agents declare purpose in MD
-4. **Lock-free comms** - No blocking message passing
-5. **Fork support** - Petridishes can be shared/exchanged
-6. **VJ skins** - Swappable visualization layers
+- **Integrate LLM first** - Don't mock, use OpenFang or similar from start
+- **UI Agent first** - Build this before anything else
+- **Smaller commits** - Hard to review 18 files at once
+- **Add tests early** - Even for experiments
+- **Generate icons** - Or remove tray config
 
 ---
 
-## Questions to Ask
+## File Structure Template
 
-If unclear on implementation:
-
-1. Does this respect the sleep-first philosophy?
-2. Is memory usage bounded and predictable?
-3. Can agents declare and evolve their manifestos?
-4. Does it support forking/sharing Petridishes?
-5. Can visualization layers be swapped (skins)?
-
----
-
-## Code Quality Standards
-
-- **Simplicity** - Beauty in simple things
-- **Memory consciousness** - Know your limits
-- **Emergence over control** - Let patterns form naturally
-- **Graceful degradation** - Fade when overtaken
-
----
-
-## File Structure
+When implementing, create:
 
 When implementing, create:
 
