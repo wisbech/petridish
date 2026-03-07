@@ -66,6 +66,35 @@ Invited writing > Rogue modification
 
 ---
 
+### 5. Check Back In Days
+
+```
+The dish runs in the background.
+Check back in days.
+See what emerged while you were away.
+```
+
+- **24/7 operation** - Low resource usage when idle
+- **Snapshots** - State persists between visits
+- **Progressive emergence** - Patterns develop over time
+- Not a real-time race - a garden you return to
+
+---
+
+### 6. Cross-Pollination
+
+```
+One Petridish can meet another.
+When they connect, agents may cross-pollinate.
+New behaviors emerge from the meeting.
+```
+
+- **Fork support** - Users can branch their own Petridish
+- **Import/Export** - Share agents between dishes
+- **Discovery protocol** - Petridishes can find each other
+
+---
+
 ## The Agent Philosophy
 
 ### Sleep-First Design

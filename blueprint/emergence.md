@@ -99,6 +99,26 @@ Hypothesis: Signal patterns become more structured over time
 Verification: Analyze signal sequence complexity
 ```
 
+### 6. Thought Settling → Manifesto Evolution
+
+```
+Observation: Agents can fade when overtaken by "more potent thoughts"
+Question: Do manifestos evolve toward greater "potency"?
+Hypothesis: Fading creates selection pressure on manifestos
+
+Verification: Track which manifestos survive over time
+```
+
+### 7. Cross-Dish Pollination → Hybrid Behaviors
+
+```
+Observation: Petridishes can connect and share agents
+Question: What happens when agents from different dishes meet?
+Hypothesis: New hybrid behaviors emerge from cross-pollination
+
+Verification: Compare agent behaviors before/after fork exchange
+```
+
 ---
 
 ## Observable Events
@@ -110,6 +130,7 @@ Verification: Analyze signal sequence complexity
 | **Behavior Discovery** | New agent behaviors emerge | Anomaly detection |
 | **Nutrient Dynamics** | Resource flow patterns | Conservation tracking |
 | **Fading Events** | Agent death patterns | Lifecycle monitoring |
+| **Cross-Dish Transfer** | Agents move between dishes | Fork/import tracking |
 
 ---
 

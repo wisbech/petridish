@@ -38,8 +38,38 @@
 │   │   • Desktop App ↔ Local API                                    │   │
 │   │   • Cross-Pollination Discovery Protocol                      │   │
 │   │   • LLM Inference Gateway (local/remote)                      │   │
+│   │   • Fork/Import/Export for sharing                           │   │
 │   ╰──────────────────────────────────────────────────────────────╯   │
 └────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Key Components
+
+### UI Agent
+
+The **UI Agent** is a special agent that customizes the visualization for the user:
+
+- **Personalization** - Adapts skin/layers to user preferences
+- **Explanation** - Helps users understand agent behaviors
+- **Interaction** - Translates user intent into agent actions
+- **Accessibility** - Makes the dish approachable for non-technical users
+
+```
+User <-> UI Agent <-> Simulation <-> Visualization
+```
+
+### Fork System
+
+Petridishes can be forked, allowing users to:
+- Create their own variant of a dish
+- Share agents between dishes
+- Experiment without affecting the original
+
+```
+Petridish A --(export fork)--> Petridish B
+Petridish A <--(import fork)-- Petridish B
 ```
 
 ---
@@ -69,7 +99,7 @@ graph TB
     
     subgraph UserOutput ["User Experience"]
         V[Visualizations] --> UI[UI Display]
-        T[Tooltips] --> IA[Intelligent Agent]
+        T[Tooltips] --> UIA[UI Agent]
     end
     
     US --> TS

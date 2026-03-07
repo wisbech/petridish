@@ -4,6 +4,21 @@
 ---
 
 > "The gap between thoughts holds more than the thoughts themselves."
+> "Always on is the thief of grace."
+
+---
+
+## Quick Start (For Agents)
+
+If you're an agent reading this to build Petridish:
+
+```
+1. Read:    blueprint/core-docs/philosophy.md    (the WHY)
+2. Read:    blueprint/architecture.md            (the WHAT)
+3. Read:    blueprint/petriscrit.md             (agent language)
+4. Choose:  blueprint/experiments.md             (your path)
+5. Build:   src/                                 (your implementation)
+```
 
 ---
 
@@ -126,3 +141,4 @@ npm install && npm run dev
 - `blueprint/petriscrit.md` - Agent language
 - `blueprint/experiments.md` - Worktree paths
 - `blueprint/emergence.md` - What we hope to discover
+- `blueprint/agents.md` - Agent onboarding guide
