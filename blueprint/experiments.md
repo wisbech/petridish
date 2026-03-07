@@ -4,6 +4,39 @@
 
 ---
 
+## Worktree Setup
+
+**IMPORTANT**: Use worktrees for full isolation between experiments.
+
+### Creating an Experiment Worktree
+
+```bash
+# From main branch
+git worktree add ../petridish-{name} experiment-{name}
+
+# Example: Create Tauri experiment
+git worktree add ../petridish-tauri experiment-tauri
+
+# List worktrees
+git worktree list
+
+# Remove worktree when done
+git worktree remove ../petridish-{name}
+```
+
+### Worktree Structure
+
+```
+petridish/                      # Main (blueprint)
+├── blueprint/                   # This directory
+└── ../petridish-tauri/         # Worktree (implementation)
+    ├── src-tauri/              # Rust backend
+    ├── src-frontend/           # React frontend
+    └── docs/                   # Experiment docs
+```
+
+---
+
 ## The Worktree Philosophy
 
 ```
@@ -12,16 +45,16 @@
 │   (immutable)   │    Contains: philosophy, architecture, language
 └────────┬────────┘
          │
-         │ git checkout -b experiment-XXX
+         │ git worktree add ../petridish-xxx experiment-xxx
          ▼
 ┌─────────────────┐
-│ experiment-XXX  │  ← Implementation branches
-│ (mutable)       │    Contains: actual code
+│ petridish-xxx   │  ← Separate worktree directory
+│ (mutable)       │    Contains: actual code, fully isolated
 └────────┬────────┘
          │
-         │ When mature: merge back to main
+         │ When mature: merge branch back to main
          ▼
-    OR keep as variant branch
+     OR keep as variant forever
 ```
 
 **Rules:**
@@ -37,10 +70,94 @@
 | Experiment | Technology | Hypothesis | Status |
 |------------|------------|------------|--------|
 | **rust-wasm** | Rust + WASM | Memory-pooled, browser-based runtime | Planning |
-| **tauri** | Tauri (Rust + Web) | Desktop native with web flexibility | Planning |
+| **tauri** | Tauri (Rust + Web) | Desktop native with web flexibility | ✅ Implemented |
 | **pytorch** | Python + PyTorch | Gradient-based manifesto evolution | Planning |
 | **three-js** | Three.js | Rich VJ visualization layers | Planning |
 | **llama-cpp** | llama.cpp | Local on-device LLM inference | Planning |
+
+---
+
+## Experimental Learnings
+
+> What we discovered from building the first experiment.
+
+### What Worked ✅
+
+1. **Tauri 2.x + React + Three.js** - Solid stack, good performance
+2. **Zustand** - Lightweight state management for agents
+3. **Sleep/wake controls** - Respects "always on is thief of grace"
+4. **3D visualization** - Three.js + R3F works beautifully
+5. **Agent lifecycle model** - Clean state machine structure
+
+### What Needs Improvement ⚠️
+
+1. **OpenFang integration** - Not implemented; agents just mock-respond
+2. **Icons missing** - Tray icon config but no actual icons
+3. **No persistence** - Snapshots not implemented yet
+4. **Agent behavior too simple** - Just counters, no real reasoning
+
+### Key Insights 🔮
+
+1. **Worktrees over branches** - Full isolation is essential
+2. **UI Agent first** - Should be the first component built
+3. **Incremental commits** - 18 files at once is hard to review
+4. **Error handling** - Need boundaries and loading states
+5. **Tests from day 1** - Even for experiments
+
+### For Future Experiments
+
+- Start with OpenFang integration for real LLM-powered agents
+- Add persistence (SQLite) early
+- Implement UI Agent as the user-facing interface
+- Use smaller, reviewable commits
+
+---
+
+## Experiment: tauri (Completed)
+
+### Concept
+Desktop application using Tauri (Rust backend + web frontend).
+
+### Implemented Stack
+
+| Component | Technology | 
+|-----------|------------|
+| Desktop Framework | Tauri 2.x |
+| Backend | Rust |
+| Frontend | React 18 + TypeScript |
+| Visualization | Three.js + React Three Fiber |
+| State | Zustand |
+| Styling | Custom CSS (VJ-style) |
+
+### What We Built
+
+- Agent simulation with lifecycle states
+- 3D visualization with agent nodes
+- Interactive chat panel
+- Sleep/wake controls
+- Three initial agents: Origin, Watcher, Composer
+
+### Location
+
+```
+../petridish-tauri/   # Worktree directory
+```
+
+### How to Run
+
+```bash
+cd ../petridish-tauri/src-frontend
+npm install
+npm run tauri dev
+```
+
+### Next Steps for This Experiment
+
+1. Add OpenFang for real LLM-powered agents
+2. Generate icons or remove tray config
+3. Add SQLite persistence
+4. Implement UI Agent
+5. Add error boundaries and loading states
 
 ---
 
